@@ -39,7 +39,7 @@ export function Goal() {
       </div>
 
       <RevealStagger
-        stagger={0.35}
+        stagger={0.45}
         className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3"
       >
         {cards.map((c) => (
