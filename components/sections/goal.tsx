@@ -38,11 +38,14 @@ export function Goal() {
         </Reveal>
       </div>
 
-      <RevealStagger className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
-        {cards.map((c, i) => (
+      <RevealStagger
+        stagger={0.25}
+        className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3"
+      >
+        {cards.map((c) => (
           <RevealItem
             key={c.title}
-            direction={i % 2 === 0 ? "up" : "down"}
+            direction="up"
             className={`rounded-[2rem] p-8 ${
               c.accent ? "bg-lime" : "bg-card"
             }`}
