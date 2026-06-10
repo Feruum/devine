@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react"
 import { motion, useInView } from "framer-motion"
 import { WaveDivider } from "@/components/wave-divider"
-import { Globe } from "@/components/globe"
 
 function Counter({ target, suffix }: { target: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null)
@@ -39,6 +38,22 @@ const stats = [
   { target: 30, suffix: "+", label: "городов" },
 ]
 
+const cities = [
+  { name: "Лондон", x: "16%", y: "26%" },
+  { name: "Берлин", x: "8%", y: "60%" },
+  { name: "Санкт-Петербург", x: "34%", y: "12%" },
+  { name: "Лиссабон", x: "30%", y: "44%" },
+  { name: "Москва", x: "38%", y: "70%" },
+  { name: "Белград", x: "54%", y: "48%" },
+  { name: "Вена", x: "62%", y: "66%" },
+  { name: "Сан-Франциско", x: "66%", y: "20%" },
+  { name: "Ереван", x: "76%", y: "40%" },
+  { name: "Тбилиси", x: "84%", y: "58%" },
+  { name: "Варшава", x: "28%", y: "86%" },
+  { name: "Париж", x: "48%", y: "88%" },
+  { name: "Буэнос-Айрес", x: "66%", y: "88%" },
+]
+
 export function Stats() {
   return (
     <div className="bg-blue">
@@ -62,8 +77,25 @@ export function Stats() {
           ))}
         </div>
 
-        <div className="mt-12 md:mt-16">
-          <Globe />
+        <div className="relative mt-16 h-[420px] w-full md:h-[460px]">
+          {cities.map((c, i) => (
+            <motion.div
+              key={c.name}
+              className="absolute flex items-center gap-1"
+              style={{ left: c.x, top: c.y }}
+              initial={{ opacity: 0, scale: 0.6 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.05 * i }}
+            >
+              <span className="text-pink" aria-hidden>
+                ●
+              </span>
+              <span className="whitespace-nowrap text-base font-semibold text-primary-foreground md:text-xl">
+                {c.name}
+              </span>
+            </motion.div>
+          ))}
         </div>
       </section>
       <WaveDivider fill="var(--background)" />
