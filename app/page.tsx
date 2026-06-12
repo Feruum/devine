@@ -3,6 +3,7 @@ import { Hero } from "@/components/sections/hero"
 import { BrandMarquee } from "@/components/sections/brand-marquee"
 import { Stats } from "@/components/sections/stats"
 import { Goal } from "@/components/sections/goal"
+import { Roles } from "@/components/sections/roles"
 import { Activities } from "@/components/sections/activities"
 import { Partnership } from "@/components/sections/partnership"
 import { WhatWeDo } from "@/components/sections/what-we-do"
@@ -25,6 +26,7 @@ export default function Page() {
       <BrandMarquee />
       <Stats />
       <Goal />
+      <Roles />
       <Activities />
       <Partnership />
       <WhatWeDo />
