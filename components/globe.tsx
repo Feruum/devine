@@ -2,25 +2,25 @@
 
 import { useEffect, useRef, useState } from "react"
 import { motion, useInView } from "framer-motion"
-import { geoOrthographic, geoPath } from "d3-geo"
+import { geoOrthographic, geoPath, geoDistance } from "d3-geo"
 import { feature } from "topojson-client"
 
-type City = { name: string; coords: [number, number] } // [lon, lat]
+type City = { name: string; coords: [number, number] }
 
 const CITIES: City[] = [
-  { name: "Лондон", coords: [-0.13, 51.51] },
-  { name: "Берлин", coords: [13.4, 52.52] },
-  { name: "Санкт-Петербург", coords: [30.34, 59.93] },
-  { name: "Лиссабон", coords: [-9.14, 38.72] },
-  { name: "Москва", coords: [37.62, 55.75] },
-  { name: "Белград", coords: [20.46, 44.79] },
-  { name: "Вена", coords: [16.37, 48.21] },
-  { name: "Сан-Франциско", coords: [-122.42, 37.77] },
-  { name: "Ереван", coords: [44.51, 40.18] },
-  { name: "Тбилиси", coords: [44.79, 41.72] },
-  { name: "Варшава", coords: [21.01, 52.23] },
-  { name: "Париж", coords: [2.35, 48.86] },
-  { name: "Буэнос-Айрес", coords: [-58.38, -34.6] },
+  { name: "Astana", coords: [71.43, 51.13] },
+  { name: "Almaty", coords: [76.85, 43.22] },
+  { name: "Shymkent", coords: [69.59, 42.34] },
+  { name: "Aktau", coords: [51.17, 43.66] },
+  { name: "Karaganda", coords: [73.1, 49.8] },
+  { name: "London", coords: [-0.13, 51.51] },
+  { name: "Berlin", coords: [13.4, 52.52] },
+  { name: "Paris", coords: [2.35, 48.86] },
+  { name: "Dubai", coords: [55.27, 25.2] },
+  { name: "Seoul", coords: [126.99, 37.57] },
+  { name: "Istanbul", coords: [28.98, 41.01] },
+  { name: "Warsaw", coords: [21.01, 52.23] },
+  { name: "Tbilisi", coords: [44.79, 41.72] },
 ]
 
 export function Globe() {
@@ -31,8 +31,12 @@ export function Globe() {
   const [labels, setLabels] = useState<
     { name: string; x: number; y: number; visible: boolean }[]
   >([])
+  const [hovered, setHovered] = useState<string | null>(null)
+  const rotationRef = useRef(0)
+  const draggingRef = useRef(false)
+  const lastPointerRef = useRef({ x: 0, y: 0 })
+  const velocityRef = useRef(0)
 
-  // Load world land data once
   useEffect(() => {
     let active = true
     fetch("/land-110m.json")
@@ -43,12 +47,9 @@ export function Globe() {
         setLand(fc)
       })
       .catch(() => {})
-    return () => {
-      active = false
-    }
+    return () => { active = false }
   }, [])
 
-  // Draw + animate the rotating globe
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas || !land || !inView) return
@@ -56,7 +57,6 @@ export function Globe() {
     if (!ctx) return
 
     let raf = 0
-    let rotation = 0
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -71,10 +71,30 @@ export function Globe() {
     }
 
     let rect = setup()
-    const onResize = () => {
-      rect = setup()
-    }
+    const onResize = () => { rect = setup() }
     window.addEventListener("resize", onResize)
+
+    const onPointerDown = (e: PointerEvent) => {
+      draggingRef.current = true
+      lastPointerRef.current = { x: e.clientX, y: e.clientY }
+      canvas.style.cursor = "grabbing"
+    }
+    const onPointerMove = (e: PointerEvent) => {
+      if (!draggingRef.current) return
+      const dx = e.clientX - lastPointerRef.current.x
+      rotationRef.current += dx * 0.4
+      velocityRef.current = dx * 0.4
+      lastPointerRef.current = { x: e.clientX, y: e.clientY }
+    }
+    const onPointerUp = () => {
+      draggingRef.current = false
+      canvas.style.cursor = "grab"
+    }
+
+    canvas.style.cursor = "grab"
+    canvas.addEventListener("pointerdown", onPointerDown)
+    window.addEventListener("pointermove", onPointerMove)
+    window.addEventListener("pointerup", onPointerUp)
 
     const render = () => {
       const w = rect.width
@@ -85,37 +105,41 @@ export function Globe() {
       const projection = geoOrthographic()
         .scale(radius)
         .translate([w / 2, h / 2])
-        .rotate([rotation, -18, 0])
+        .rotate([rotationRef.current, -18, 0])
         .clipAngle(90)
 
       const path = geoPath(projection, ctx)
 
       ctx.clearRect(0, 0, w, h)
 
-      // Sphere fill (deep blue planet)
+      // Sphere fill
       ctx.beginPath()
-      path({ type: "Sphere" } as GeoJSON.GeoJsonObject)
-      ctx.fillStyle = "#3b1aff"
+      path({ type: "Sphere" } as never)
+      const grad = ctx.createRadialGradient(w / 2 - radius * 0.3, h / 2 - radius * 0.3, 0, w / 2, h / 2, radius)
+      grad.addColorStop(0, "#5a3bff")
+      grad.addColorStop(0.55, "#3b1aff")
+      grad.addColorStop(1, "#2a0fcc")
+      ctx.fillStyle = grad
       ctx.fill()
 
-      // Graticule-like halo ring
+      // Halo ring
       ctx.beginPath()
       ctx.arc(w / 2, h / 2, radius, 0, Math.PI * 2)
-      ctx.strokeStyle = "rgba(193,255,30,0.35)"
+      ctx.strokeStyle = "rgba(193,255,30,0.45)"
       ctx.lineWidth = 1.5
       ctx.stroke()
 
-      // Land masses (lighter blue)
+      // Land masses
       ctx.beginPath()
       path(land)
-      ctx.fillStyle = "rgba(255,255,255,0.16)"
+      ctx.fillStyle = "rgba(255,255,255,0.18)"
       ctx.fill()
-      ctx.strokeStyle = "rgba(255,255,255,0.22)"
+      ctx.strokeStyle = "rgba(255,255,255,0.25)"
       ctx.lineWidth = 0.4
       ctx.stroke()
 
-      // City markers — only those on the visible hemisphere
-      const center: [number, number] = [-rotation, 18]
+      // City markers
+      const center: [number, number] = [-rotationRef.current, 18]
       const nextLabels: { name: string; x: number; y: number; visible: boolean }[] = []
       for (const city of CITIES) {
         const projected = projection(city.coords)
@@ -123,15 +147,17 @@ export function Globe() {
           !!projected && geoDistance(city.coords, center) < Math.PI / 2 - 0.05
         if (projected && visible) {
           const [x, y] = projected
+          const isHovered = hovered === city.name
           // marker dot
           ctx.beginPath()
-          ctx.arc(x, y, 4, 0, Math.PI * 2)
+          ctx.arc(x, y, isHovered ? 6 : 4, 0, Math.PI * 2)
           ctx.fillStyle = "#ff2fa0"
           ctx.fill()
+          // pulse ring
           ctx.beginPath()
-          ctx.arc(x, y, 7, 0, Math.PI * 2)
-          ctx.strokeStyle = "rgba(255,47,160,0.35)"
-          ctx.lineWidth = 2
+          ctx.arc(x, y, isHovered ? 10 : 7, 0, Math.PI * 2)
+          ctx.strokeStyle = "rgba(255,47,160,0.4)"
+          ctx.lineWidth = isHovered ? 3 : 2
           ctx.stroke()
         }
         nextLabels.push({
@@ -143,8 +169,14 @@ export function Globe() {
       }
       setLabels(nextLabels)
 
-      if (!prefersReduced) {
-        rotation += 0.18
+      // Auto-rotate when not dragging
+      if (!draggingRef.current && !prefersReduced) {
+        if (Math.abs(velocityRef.current) > 0.01) {
+          rotationRef.current += velocityRef.current
+          velocityRef.current *= 0.95
+        } else {
+          rotationRef.current += 0.15
+        }
       }
       raf = requestAnimationFrame(render)
     }
@@ -153,8 +185,11 @@ export function Globe() {
     return () => {
       cancelAnimationFrame(raf)
       window.removeEventListener("resize", onResize)
+      canvas.removeEventListener("pointerdown", onPointerDown)
+      window.removeEventListener("pointermove", onPointerMove)
+      window.removeEventListener("pointerup", onPointerUp)
     }
-  }, [land, inView])
+  }, [land, inView, hovered])
 
   return (
     <motion.div
@@ -164,8 +199,7 @@ export function Globe() {
       animate={inView ? { opacity: 1, scale: 1, y: 0 } : {}}
       transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
     >
-      <canvas ref={canvasRef} className="h-full w-full" aria-hidden />
-      {/* City labels overlaid in DOM so the text stays crisp */}
+      <canvas ref={canvasRef} className="h-full w-full touch-none" aria-hidden />
       <div className="pointer-events-none absolute inset-0">
         {labels.map((l) => (
           <span
@@ -182,22 +216,8 @@ export function Globe() {
         ))}
       </div>
       <span className="sr-only">
-        Вращающаяся планета с городами, где есть участницы сообщества
+        An interactive globe showing cities connected to the Devine community. Drag to rotate.
       </span>
     </motion.div>
   )
-}
-
-// Great-circle angular distance between two [lon,lat] points (radians)
-function geoDistance(a: [number, number], b: [number, number]) {
-  const toRad = Math.PI / 180
-  const lon1 = a[0] * toRad
-  const lat1 = a[1] * toRad
-  const lon2 = b[0] * toRad
-  const lat2 = b[1] * toRad
-  const dLon = lon2 - lon1
-  const c =
-    Math.sin(lat1) * Math.sin(lat2) +
-    Math.cos(lat1) * Math.cos(lat2) * Math.cos(dLon)
-  return Math.acos(Math.min(1, Math.max(-1, c)))
 }

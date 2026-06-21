@@ -1,5 +1,6 @@
 "use client"
 
+import { Sparkle } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export function Marquee({
@@ -26,9 +27,7 @@ export function Marquee({
         {doubled.map((item, i) => (
           <span key={i} className="flex items-center whitespace-nowrap">
             <span className="px-6">{item}</span>
-            <span aria-hidden className="text-lime">
-              ✦
-            </span>
+            <Sparkle aria-hidden className="size-4 text-lime" strokeWidth={2.5} />
           </span>
         ))}
       </div>

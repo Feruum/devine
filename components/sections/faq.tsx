@@ -7,24 +7,24 @@ import { Reveal } from "@/components/reveal"
 
 const faqs = [
   {
-    q: "Как вступить в сообщество?",
-    a: "Оставьте заявку через форму на сайте. Мы рассмотрим её и пришлём приглашение в закрытый чат.",
+    q: "How do I join Devine?",
+    a: "Just reach out through our social media or fill in the form on this page. We welcome every AITU girl who wants to be part of the community.",
   },
   {
-    q: "Это бесплатно?",
-    a: "Базовое участие в сообществе бесплатное. Отдельные программы и интенсивы могут быть платными.",
+    q: "Is it free to join?",
+    a: "Yes! Joining Devine is completely free. Some special programs or trips may have separate costs, but the community is open to all.",
   },
   {
-    q: "Кто может стать участницей?",
-    a: "Любая девушка, которая работает или хочет развиваться в сфере технологий — от студенток до CEO.",
+    q: "Who can become a member?",
+    a: "Any girl studying at Astana IT University who wants to connect, grow and explore tech, business, creativity or leadership.",
   },
   {
-    q: "Проводите ли вы офлайн-встречи?",
-    a: "Да, в 30+ городах проходят регулярные офлайн-встречи, воркшопы и нетворкинг-вечера.",
+    q: "Do I need a tech background?",
+    a: "Not at all. Devine is for everyone, whether you love coding, design, media, business or simply meeting new people.",
   },
   {
-    q: "Как стать партнёром?",
-    a: "Напишите нам на hello@ladieswho.tech — расскажем о форматах сотрудничества и партнёрства.",
+    q: "How can my company collaborate?",
+    a: "We love partnerships! Message us on Instagram or email to discuss business talks, workshops, and joint events.",
   },
 ]
 
@@ -39,7 +39,7 @@ export function Faq() {
           const isOpen = open === i
           return (
             <Reveal key={f.q} delay={i * 0.05}>
-              <div className="overflow-hidden rounded-3xl bg-card">
+              <div className="overflow-hidden rounded-3xl bg-card sticker-shadow">
                 <button
                   onClick={() => setOpen(isOpen ? null : i)}
                   className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
@@ -51,7 +51,7 @@ export function Faq() {
                   <motion.span
                     animate={{ rotate: isOpen ? 45 : 0 }}
                     transition={{ duration: 0.25 }}
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue text-lg font-bold text-primary-foreground"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-lime text-lg font-bold text-ink"
                   >
                     +
                   </motion.span>

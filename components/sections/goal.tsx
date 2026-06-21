@@ -2,26 +2,27 @@
 
 import { useRef } from "react"
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion"
+import { Handshake, Sprout, Rocket, type LucideIcon } from "lucide-react"
 import { Reveal } from "@/components/reveal"
 import { SectionTitle } from "@/components/section-title"
 
-const cards = [
+const cards: { icon: LucideIcon; title: string; text: string; accent: boolean }[] = [
   {
-    icon: "🤝",
-    title: "Объединяем",
-    text: "Создаём поддерживающее и безопасное пространство для общения и обмена мнениями",
+    icon: Handshake,
+    title: "Connect",
+    text: "We create a warm and safe space where AITU girls meet, network, and build real friendships.",
     accent: false,
   },
   {
-    icon: "🔍",
-    title: "Выявляем",
-    text: "Находим и продвигаем новые способы устойчивого роста и развития команд",
+    icon: Sprout,
+    title: "Grow",
+    text: "We help girls learn new skills, gain confidence, and discover their potential in tech, business and creativity.",
     accent: false,
   },
   {
-    icon: "🚀",
-    title: "Ускоряем",
-    text: "Помогаем решить вопросы развития, ресурсов, найти и протестировать сценарии роста быстро",
+    icon: Rocket,
+    title: "Inspire",
+    text: "We open doors to opportunities, leadership, and the courage to take the first bold step.",
     accent: true,
   },
 ]
@@ -37,8 +38,6 @@ function ScrollCard({
   total: number
   progress: MotionValue<number>
 }) {
-  // Distribute the appearance across the scrollable range.
-  // Card i appears during its own slice of the scroll progress.
   const start = 0.1 + (index / total) * 0.6
   const end = start + 0.18
 
@@ -51,8 +50,8 @@ function ScrollCard({
       style={{ opacity, y, scale }}
       className={`rounded-[2rem] p-8 ${card.accent ? "bg-lime" : "bg-card"}`}
     >
-      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-background text-2xl">
-        {card.icon}
+      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-background">
+        <card.icon className="size-7 text-blue" strokeWidth={1.5} />
       </div>
       <h3 className="mt-6 font-heading text-2xl font-extrabold uppercase text-blue">
         {card.title}
@@ -73,20 +72,18 @@ export function Goal() {
 
   return (
     <section id="about">
-      {/* Tall container creates the scroll distance needed to reveal cards one by one */}
       <div ref={containerRef} className="relative h-[280vh]">
-        {/* Sticky viewport keeps the content centered while the page scrolls */}
         <div className="sticky top-0 flex min-h-screen items-center">
           <div className="mx-auto w-full max-w-7xl px-4 py-20 md:px-8">
             <div className="text-center">
-              <SectionTitle>Наша цель</SectionTitle>
+              <SectionTitle>Our mission</SectionTitle>
               <Reveal delay={0.1}>
                 <p className="mx-auto mt-6 max-w-2xl text-xl font-bold text-ink md:text-2xl">
-                  развивать{" "}
+                  to help AITU girls become{" "}
                   <span className="bg-lime px-1 text-ink">
-                    женское технологическое лидерство
+                    more confident leaders
                   </span>{" "}
-                  через значимые программы и сообщества
+                  through community, learning and real opportunities
                 </p>
               </Reveal>
             </div>

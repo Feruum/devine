@@ -4,21 +4,21 @@ import { Marquee } from "@/components/marquee"
 import { SectionTitle } from "@/components/section-title"
 
 const partners = [
-  "TechHub",
-  "DataLab",
-  "CloudNova",
-  "ByteWorks",
-  "PixelForge",
-  "QuantumIO",
-  "NextStack",
-  "DevStudio",
+  "Astana IT University",
+  "Astana Hub",
+  "Girls in Tech",
+  "Student Clubs",
+  "Tech Mentors",
+  "Local Startups",
+  "Creative Studios",
+  "Guest Speakers",
 ]
 
 export function Partners() {
   return (
     <section className="py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <SectionTitle className="text-center">С нами уже сотрудничают</SectionTitle>
+        <SectionTitle className="text-center">We collaborate with</SectionTitle>
       </div>
       <div className="mt-10">
         <Marquee

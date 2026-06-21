@@ -4,23 +4,23 @@ import { Reveal } from "@/components/reveal"
 import { SectionTitle } from "@/components/section-title"
 
 const tags = [
-  "Менторские встречи",
-  "Карьерные воркшопы",
-  "Networking-вечера",
-  "Tech-лекции",
-  "Демо-дни стартапов",
-  "Книжный клуб",
+  "Welcome Party",
+  "Business Talks",
+  "Networking nights",
+  "Tech workshops",
+  "IT Bootcamp",
+  "Creative media days",
   "Public speaking",
-  "Хакатоны",
+  "Girls in Tech",
 ]
 
 export function Events() {
   return (
     <section className="mx-auto max-w-5xl px-4 py-16 text-center md:px-8 md:py-24">
       <SectionTitle>
-        Примеры мероприятий,
+        Events we love
         <br />
-        которые мы проводим
+        to organize
       </SectionTitle>
 
       <div className="mt-10 flex flex-wrap justify-center gap-3">

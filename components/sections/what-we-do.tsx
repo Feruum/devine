@@ -1,88 +1,99 @@
 "use client"
 
-import { StickyReveal, StickyItem } from "@/components/sticky-reveal"
-import { SectionTitle } from "@/components/section-title"
+import { motion } from "framer-motion"
+import Image from "next/image"
+import { Reveal } from "@/components/reveal"
 
-const small = [
+const smallCards = [
   {
-    icon: "💎",
-    title: "Скаутинг команд среди недостаточно представленных групп",
-    text: "Поможем сформировать разнообразные по составу команды. Мы специализируемся в рекрутинге женщин-основательниц, сообществ из миноритарных этнических групп и разнообразных возрастных категорий.",
+    emoji: "🔍",
+    title: "Scouting teams",
+    text: "We find and support talented AITU girls from all backgrounds and help them discover their potential in tech.",
   },
   {
-    icon: "🎤",
-    title: "Организация стартап-мероприятий",
-    text: "Организуем и проведём мероприятие или найдём спикера для существующей программы. В нашем сообществе более 150 экспертов в разных сферах технологий.",
+    emoji: "🎉",
+    title: "Organizing events",
+    text: "From business talks to welcome parties and tech bootcamps — we create spaces where girls connect and grow.",
   },
   {
-    icon: "🎓",
-    title: "Преподавание и модераторство по стартап-тематикам",
-    text: "Сопровождаем команды во время прохождения инкубатора и акселератора. Налаживаем коммуникацию и помогаем прийти к цели. Выступаем в качестве спикера и ментора.",
+    emoji: "🎤",
+    title: "Teaching & mentoring",
+    text: "Our members lead workshops, moderate panels, and share expertise on startups, tech, and career growth.",
   },
   {
-    icon: "🌱",
-    title: "Обучение внутренних команд",
-    text: "Проведём менторинг и воркшопы для команды партнёра. Учим работать со стартапами и выстраивать процессы. Растим новые кадры в сфере стартап-скаутинга и организации профильных программ.",
+    emoji: "💻",
+    title: "Internal team training",
+    text: "We train our own SMM, design, and event teams — giving girls hands-on experience in real projects.",
   },
 ]
 
 export function WhatWeDo() {
-  // total animated blocks: heading (handled separately) + big card + 4 small
-  const total = 5
-
   return (
-    <section>
-      <StickyReveal trackHeight="320vh" align="start" className="mx-auto w-full max-w-5xl px-4 md:px-8">
-        <div className="text-center">
-          <SectionTitle>Что мы умеем?</SectionTitle>
-        </div>
+    <section id="partnership" className="mx-auto max-w-5xl px-4 py-20 md:px-8 md:py-32">
+      {/* Heading */}
+      <Reveal>
+        <h2 className="text-center font-heading text-3xl font-extrabold uppercase leading-[0.95] tracking-tight text-blue text-balance md:text-5xl">
+          what we do
+        </h2>
+      </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
-          {/* Big lime feature card */}
-          <StickyItem
-            index={0}
-            total={total}
-            direction="up"
-            className="md:col-span-2"
+      {/* Featured card */}
+      <Reveal delay={0.1} className="mt-12">
+        <article className="grid grid-cols-1 overflow-hidden rounded-[2rem] sticker-shadow sm:grid-cols-2">
+          {/* Photo left */}
+          <div className="relative aspect-[4/3] overflow-hidden sm:aspect-auto">
+            <Image
+              src="/photo-7.jpg"
+              alt="Devine event"
+              fill
+              className="object-cover"
+            />
+          </div>
+          {/* Lime content right */}
+          <div className="relative bg-lime p-8 md:p-10">
+            {/* White circular icon */}
+            <div className="absolute right-6 top-6 flex size-12 items-center justify-center rounded-full bg-white sticker-shadow">
+              <span className="text-xl">🚀</span>
+            </div>
+            <h3 className="max-w-xs font-heading text-xl font-extrabold uppercase leading-tight text-ink md:text-2xl">
+              Building & leading programs for student teams
+            </h3>
+            <p className="mt-4 text-sm font-medium leading-relaxed text-ink/80 md:text-base">
+              We design and run programs for incubators and accelerators. We
+              support student teams from idea stage to their first real
+              product launch.
+            </p>
+          </div>
+        </article>
+      </Reveal>
+
+      {/* 2x2 grid of small cards */}
+      <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+        {smallCards.map((c, i) => (
+          <motion.div
+            key={c.title}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
           >
-            <article className="grid grid-cols-1 overflow-hidden rounded-[2rem] bg-lime sm:grid-cols-2">
-              <div className="flex items-center justify-center bg-blue/10 p-10 text-6xl">
-                ✍️
+            <article className="relative h-full rounded-[2rem] bg-card p-7 sticker-shadow transition-transform hover:-translate-y-1">
+              {/* White circular icon */}
+              <div className="absolute right-5 top-5 flex size-11 items-center justify-center rounded-full bg-white sticker-shadow">
+                <span className="text-lg">{c.emoji}</span>
               </div>
-              <div className="p-8">
-                <h3 className="font-heading text-xl font-extrabold uppercase leading-tight text-ink">
-                  Построение и ведение программ для стартап-команд
-                </h3>
-                <p className="mt-4 text-base font-medium leading-relaxed text-ink/80">
-                  Напишем и проведём программу для инкубатора или акселератора.
-                  Взращиваем стартап-команды от стадии идеи до стадии А.
-                </p>
-              </div>
+              <h3 className="max-w-[75%] font-heading text-lg font-extrabold uppercase leading-tight text-blue">
+                {c.title}
+              </h3>
+              <p className="mt-3 text-sm font-medium leading-relaxed text-ink/80">
+                {c.text}
+              </p>
+              {/* Decorative lime stroke */}
+              <div className="mt-4 h-1 w-12 rounded-full bg-lime" />
             </article>
-          </StickyItem>
-
-          {small.map((c, i) => (
-            <StickyItem
-              key={c.title}
-              index={i + 1}
-              total={total}
-              direction="up"
-            >
-              <article className="h-full rounded-[2rem] bg-card p-8">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-background text-2xl">
-                  {c.icon}
-                </div>
-                <h3 className="mt-5 font-heading text-lg font-extrabold uppercase leading-tight text-blue">
-                  {c.title}
-                </h3>
-                <p className="mt-3 text-sm font-medium leading-relaxed text-ink/80">
-                  {c.text}
-                </p>
-              </article>
-            </StickyItem>
-          ))}
-        </div>
-      </StickyReveal>
+          </motion.div>
+        ))}
+      </div>
     </section>
   )
 }

@@ -1,85 +1,91 @@
 "use client"
 
-import { StickyReveal, StickyItem } from "@/components/sticky-reveal"
+import { motion } from "framer-motion"
+import { Reveal } from "@/components/reveal"
 
-type Role = { label: string; accent?: boolean }
+type Role = { label: string; accent?: boolean; emoji?: string }
 
 const roles: Role[] = [
-  { label: "🌸 Основательницы", accent: true },
-  { label: "CTO" },
-  { label: "Пиарщицы" },
-  { label: "💸 Инвесторы", accent: true },
-  { label: "Разработчицы" },
-  { label: "Рекрутеры" },
-  { label: "Журналистки" },
-  { label: "CEO компаний" },
-  { label: "Венчурные партнёры" },
-  { label: "Product менеджеры" },
-  { label: "Маркетологи" },
-  { label: "Консультанты" },
+  { label: "Founders", accent: true, emoji: "🦄" },
+  { label: "Developers" },
+  { label: "PR specialists" },
+  { label: "Investors", accent: true, emoji: "💸" },
+  { label: "Designers" },
+  { label: "Recruiters" },
+  { label: "Journalists" },
+  { label: "CEO" },
+  { label: "Venture partners" },
+  { label: "Product managers" },
+  { label: "Marketers" },
+  { label: "Consultants" },
   { label: "Data scientists" },
-  { label: "🚀 Менеджеры по инновациям", accent: true },
-  { label: "Менторы" },
-  { label: "Юристы" },
-  { label: "Product дизайнеры" },
-  { label: "UX/UI-специалистки" },
-  { label: "SMM-специалистки" },
+  { label: "Innovation managers", accent: true, emoji: "🚀" },
+  { label: "Mentors" },
+  { label: "Lawyers" },
+  { label: "Product designers" },
+  { label: "UX/UI specialists" },
+  { label: "SMM specialists" },
 ]
 
+const rotations = [-2, 1, -1, 2, 0, -3, 1, 0, 2, -1, 0, 1, -2, 0, 1, -1, 2, 0, -1]
+
 export function Roles() {
-  const total = roles.length + 2 // title + chips + footer line
-
   return (
-    <section className="bg-background">
-      <StickyReveal trackHeight="300vh" align="start" className="mx-auto w-full max-w-4xl px-4 text-center md:px-8">
-        <StickyItem index={0} total={total} direction="up">
-          <h2 className="font-heading text-4xl font-extrabold uppercase tracking-tight text-blue text-balance md:text-6xl">
-            Ladies who tech
-          </h2>
-          <p className="mx-auto mt-6 max-w-md text-base font-bold leading-relaxed text-ink md:text-lg">
-            это сообщество девушек, работающих в самых разных областях технологий
-          </p>
-        </StickyItem>
+    <section id="about" className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-32">
+      {/* Big blue heading */}
+      <Reveal>
+        <h2 className="text-center font-heading text-[3rem] font-extrabold uppercase leading-[0.9] tracking-tight text-blue text-balance sm:text-7xl md:text-8xl lg:text-9xl">
+          DEVINE
+        </h2>
+      </Reveal>
 
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
-          {roles.map((r, i) => (
-            <StickyItem
-              key={r.label}
-              index={i + 1}
-              total={total}
-              direction="scale"
-              spread={0.7}
+      <Reveal delay={0.1}>
+        <p className="mx-auto mt-8 max-w-xl text-center text-lg font-bold leading-relaxed text-ink md:text-xl">
+          is a community of AITU students exploring
+          <br />
+          tech, business, creativity and leadership
+        </p>
+      </Reveal>
+
+      {/* Pill tags cloud */}
+      <div className="mt-14 flex flex-wrap justify-center gap-3 md:gap-4">
+        {roles.map((r, i) => (
+          <motion.div
+            key={r.label}
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{
+              duration: 0.5,
+              delay: i * 0.03,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            style={{ rotate: `${rotations[i % rotations.length]}deg` }}
+          >
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-bold text-ink sticker-shadow transition-transform hover:scale-105 ${
+                r.accent ? "bg-lime" : "bg-card"
+              }`}
             >
-              <span
-                className={`inline-block rounded-full px-5 py-2.5 text-sm font-bold ${
-                  r.accent ? "bg-lime text-ink" : "bg-card text-ink/80"
-                }`}
-              >
-                {r.label}
-              </span>
-            </StickyItem>
-          ))}
-        </div>
-
-        <StickyItem
-          index={total - 1}
-          total={total}
-          direction="up"
-          className="mt-12"
-        >
-          <p className="mx-auto max-w-xl text-base font-bold leading-relaxed text-ink md:text-lg">
-            всех нас связывает желание развиваться в технологической среде
-            долгосрочно,{" "}
-            <span className="underline decoration-lime decoration-2 underline-offset-4">
-              делиться опытом
-            </span>{" "}
-            и{" "}
-            <span className="underline decoration-lime decoration-2 underline-offset-4">
-              поддерживать друг друга
+              {r.emoji && <span className="text-base">{r.emoji}</span>}
+              {r.label}
             </span>
-          </p>
-        </StickyItem>
-      </StickyReveal>
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Bottom statement with hand-drawn underlines */}
+      <Reveal delay={0.2} className="mt-20">
+        <p className="mx-auto max-w-2xl text-center text-xl font-bold leading-relaxed text-ink md:text-2xl">
+          what unites us is the desire to grow in
+          <br />
+          tech long-term,{" "}
+          <span className="hand-drawn-underline">share experience</span>
+          {" "}
+          and{" "}
+          <span className="hand-drawn-underline">support each other</span>
+        </p>
+      </Reveal>
     </section>
   )
 }
